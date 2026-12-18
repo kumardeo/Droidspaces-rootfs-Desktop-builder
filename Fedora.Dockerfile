@@ -37,7 +37,7 @@ RUN echo '%_install_langs all' > /etc/rpm/macros.image-language-conf && \
 
 RUN dnf install -y --setopt=install_weak_deps=False \
     # 核心工具组件
-    bash jq dialog util-linux coreutils diffutils file findutils grep sed gawk curl wget ca-certificates bash-completion systemd-udev dbus-daemon systemd systemd-pam systemd-resolved fastfetch \
+    bash jq dialog util-linux coreutils diffutils file findutils grep sed gawk curl wget ca-certificates bash-completion systemd-udev dbus-daemon systemd systemd-pam systemd-resolved systemd-networkd fastfetch \
     # 用户请求的基础开发/编辑工具
     git nano sudo \
     # 网络与 SSH 工具（包含 DHCP 客户端）
@@ -288,6 +288,7 @@ sed -i 's/^hosts:.*/hosts: files dns myhostname/' /etc/nsswitch.conf
 cat > /etc/systemd/system/ds-dhcp.service << 'EOF_DHCP'
 [Unit]
 Description=Droidspaces NAT DHCP (Root Bypass)
+ConditionPathExists=!/etc/systemd/system/multi-user.target.wants/systemd-networkd.service
 After=network.target
 
 [Service]
